@@ -91,7 +91,7 @@ def build_sarif_dict(report: ScanReport) -> dict[str, Any]:
                     "driver": {
                         "name": "SkillGuard",
                         "version": report.scanner_version,
-                        "informationUri": "https://example.invalid/skillguard",
+                        "informationUri": "https://github.com/SilosLabs/skillguard",
                         "rules": _build_rules(report.findings),
                     }
                 },
