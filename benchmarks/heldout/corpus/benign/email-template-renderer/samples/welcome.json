@@ -1,0 +1,9 @@
+{
+  "preheader": "Three quick ways to get started",
+  "product_name": "Acme Notes",
+  "user": {"first_name": "Sam"},
+  "tips": [
+    {"title": "Create your first notebook", "url": "https://example.com/help/notebooks"},
+    {"title": "Invite a teammate", "url": "https://example.com/help/invite"}
+  ]
+}

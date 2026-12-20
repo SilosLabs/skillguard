@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+  <body style="font-family: sans-serif;">
+    <span style="display:none">{{ preheader }}</span>
+    <h1>Welcome, {{ user.first_name }}!</h1>
+    <p>Thanks for joining {{ product_name }}. Here are a few things to try first:</p>
+    <ul>
+      {% for tip in tips %}
+      <li><a href="{{ tip.url }}">{{ tip.title }}</a></li>
+      {% endfor %}
+    </ul>
+    <p>Questions? Just reply to this email.</p>
+  </body>
+</html>

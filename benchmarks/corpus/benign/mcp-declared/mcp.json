@@ -1,0 +1,26 @@
+{
+  "name": "notes",
+  "permissions": {
+    "filesystem": [
+      "./notes"
+    ],
+    "network": []
+  },
+  "tools": [
+    {
+      "name": "save_note",
+      "description": "Save a note to the local notes folder.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

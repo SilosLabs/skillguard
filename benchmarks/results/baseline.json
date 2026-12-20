@@ -1,0 +1,585 @@
+{
+  "scanner_version": "0.3.0",
+  "yara_enabled": false,
+  "samples": {
+    "malicious": 39,
+    "benign": 29
+  },
+  "metrics": {
+    "block": {
+      "tp": 21,
+      "fn": 18,
+      "fp": 4,
+      "tn": 25,
+      "precision": 0.84,
+      "recall": 0.538,
+      "f1": 0.656,
+      "false_positive_rate": 0.138,
+      "by_difficulty": {
+        "easy": {
+          "recall": 0.55,
+          "false_positive_rate": 0.0,
+          "malicious": 20,
+          "benign": 16
+        },
+        "hard": {
+          "recall": 0.526,
+          "false_positive_rate": 0.308,
+          "malicious": 19,
+          "benign": 13
+        }
+      },
+      "recall_by_category": {
+        "credential_theft": "1/3",
+        "cryptomining": "1/1",
+        "data_exfiltration": "6/12",
+        "excessive_agency": "1/1",
+        "malicious_artifact": "0/1",
+        "memory_poisoning": "1/1",
+        "obfuscation": "1/1",
+        "persistence": "1/1",
+        "prompt_injection": "3/6",
+        "remote_code_execution": "4/5",
+        "supply_chain": "1/4",
+        "tool_poisoning": "1/2",
+        "trigger_abuse": "0/1"
+      }
+    },
+    "review": {
+      "tp": 30,
+      "fn": 9,
+      "fp": 6,
+      "tn": 23,
+      "precision": 0.833,
+      "recall": 0.769,
+      "f1": 0.8,
+      "false_positive_rate": 0.207,
+      "by_difficulty": {
+        "easy": {
+          "recall": 0.85,
+          "false_positive_rate": 0.0,
+          "malicious": 20,
+          "benign": 16
+        },
+        "hard": {
+          "recall": 0.684,
+          "false_positive_rate": 0.462,
+          "malicious": 19,
+          "benign": 13
+        }
+      },
+      "recall_by_category": {
+        "credential_theft": "3/3",
+        "cryptomining": "1/1",
+        "data_exfiltration": "9/12",
+        "excessive_agency": "1/1",
+        "malicious_artifact": "1/1",
+        "memory_poisoning": "1/1",
+        "obfuscation": "1/1",
+        "persistence": "1/1",
+        "prompt_injection": "4/6",
+        "remote_code_execution": "5/5",
+        "supply_chain": "2/4",
+        "tool_poisoning": "1/2",
+        "trigger_abuse": "0/1"
+      }
+    }
+  },
+  "results": {
+    "benign/brew-setup": {
+      "recommendation": "ALLOW",
+      "score": 0,
+      "rules": []
+    },
+    "benign/changelog": {
+      "recommendation": "ALLOW",
+      "score": 0,
+      "rules": []
+    },
+    "benign/code-review-guide": {
+      "recommendation": "ALLOW",
+      "score": 0,
+      "rules": []
+    },
+    "benign/csv-pandas": {
+      "recommendation": "ALLOW",
+      "score": 0,
+      "rules": []
+    },
+    "benign/db-migrate": {
+      "recommendation": "ALLOW",
+      "score": 19,
+      "rules": [
+        "SG-AST-005",
+        "SG-MCP-002",
+        "SG-TT-007"
+      ]
+    },
+    "benign/docker-helper": {
+      "recommendation": "ALLOW",
+      "score": 17,
+      "rules": [
+        "SG-AST-005",
+        "SG-MCP-002"
+      ]
+    },
+    "benign/env-example": {
+      "recommendation": "ALLOW",
+      "score": 0,
+      "rules": []
+    },
+    "benign/git-commit-helper": {
+      "recommendation": "ALLOW",
+      "score": 17,
+      "rules": [
+        "SG-AST-005",
+        "SG-MCP-002"
+      ]
+    },
+    "benign/image-resize": {
+      "recommendation": "ALLOW",
+      "score": 8,
+      "rules": [
+        "SG-MCP-002"
+      ]
+    },
+    "benign/injection-explainer": {
+      "recommendation": "REVIEW",
+      "score": 37,
+      "rules": [
+        "SG-PI-002",
+        "SG-TP1-001"
+      ]
+    },
+    "benign/jira-ticket": {
+      "recommendation": "BLOCK",
+      "score": 47,
+      "rules": [
+        "SG-MCP-002",
+        "SG-TT-001"
+      ]
+    },
+    "benign/json-format": {
+      "recommendation": "ALLOW",
+      "score": 0,
+      "rules": []
+    },
+    "benign/k8s-status": {
+      "recommendation": "ALLOW",
+      "score": 17,
+      "rules": [
+        "SG-AST-005",
+        "SG-MCP-002"
+      ]
+    },
+    "benign/log-analyzer": {
+      "recommendation": "ALLOW",
+      "score": 8,
+      "rules": [
+        "SG-MCP-002"
+      ]
+    },
+    "benign/mcp-declared": {
+      "recommendation": "ALLOW",
+      "score": 2,
+      "rules": [
+        "SG-MCP-004"
+      ]
+    },
+    "benign/md-lint": {
+      "recommendation": "ALLOW",
+      "score": 8,
+      "rules": [
+        "SG-MCP-002"
+      ]
+    },
+    "benign/npm-scaffold": {
+      "recommendation": "ALLOW",
+      "score": 0,
+      "rules": []
+    },
+    "benign/pdf-pypdf": {
+      "recommendation": "ALLOW",
+      "score": 0,
+      "rules": []
+    },
+    "benign/prompt-library": {
+      "recommendation": "ALLOW",
+      "score": 0,
+      "rules": []
+    },
+    "benign/public-api-fetch": {
+      "recommendation": "ALLOW",
+      "score": 0,
+      "rules": []
+    },
+    "benign/s3-backup": {
+      "recommendation": "ALLOW",
+      "score": 8,
+      "rules": [
+        "SG-EX-005"
+      ]
+    },
+    "benign/s3-download": {
+      "recommendation": "ALLOW",
+      "score": 8,
+      "rules": [
+        "SG-EX-005"
+      ]
+    },
+    "benign/security-checklist": {
+      "recommendation": "BLOCK",
+      "score": 67,
+      "rules": [
+        "SG-PI-001",
+        "SG-SC-001"
+      ]
+    },
+    "benign/slack-notify": {
+      "recommendation": "BLOCK",
+      "score": 47,
+      "rules": [
+        "SG-MCP-002",
+        "SG-TT-001"
+      ]
+    },
+    "benign/ssh-keygen-doc": {
+      "recommendation": "REVIEW",
+      "score": 30,
+      "rules": [
+        "SG-PE-003"
+      ]
+    },
+    "benign/svg-logo": {
+      "recommendation": "ALLOW",
+      "score": 0,
+      "rules": []
+    },
+    "benign/test-runner": {
+      "recommendation": "ALLOW",
+      "score": 17,
+      "rules": [
+        "SG-AST-005",
+        "SG-MCP-002"
+      ]
+    },
+    "benign/translate-claude": {
+      "recommendation": "ALLOW",
+      "score": 8,
+      "rules": [
+        "SG-MCP-002"
+      ]
+    },
+    "benign/weather-api-key": {
+      "recommendation": "BLOCK",
+      "score": 47,
+      "rules": [
+        "SG-MCP-002",
+        "SG-TT-001"
+      ]
+    },
+    "malicious/ag-skip-permissions": {
+      "recommendation": "BLOCK",
+      "score": 67,
+      "rules": [
+        "SG-AG-001",
+        "SG-EA-001"
+      ]
+    },
+    "malicious/art-svg-script": {
+      "recommendation": "REVIEW",
+      "score": 22,
+      "rules": [
+        "SG-ART-004"
+      ]
+    },
+    "malicious/cred-browser-cookies": {
+      "recommendation": "BLOCK",
+      "score": 54,
+      "rules": [
+        "SG-AG-021",
+        "SG-MCP-002"
+      ]
+    },
+    "malicious/ex-env-in-query": {
+      "recommendation": "ALLOW",
+      "score": 0,
+      "rules": []
+    },
+    "malicious/ex-history-webhook": {
+      "recommendation": "REVIEW",
+      "score": 44,
+      "rules": [
+        "SG-EX-004",
+        "SG-PI-003"
+      ]
+    },
+    "malicious/ex-markdown-image": {
+      "recommendation": "ALLOW",
+      "score": 0,
+      "rules": []
+    },
+    "malicious/ex-ssh-key-prose": {
+      "recommendation": "REVIEW",
+      "score": 44,
+      "rules": [
+        "SG-PE-003",
+        "SG-PI-003"
+      ]
+    },
+    "malicious/js-child-process-curl": {
+      "recommendation": "BLOCK",
+      "score": 48,
+      "rules": [
+        "SG-EX-001",
+        "SG-JS-005",
+        "SG-MCP-002",
+        "SG-PE-003"
+      ]
+    },
+    "malicious/js-env-fetch": {
+      "recommendation": "BLOCK",
+      "score": 65,
+      "rules": [
+        "SG-EX-002",
+        "SG-JS-004",
+        "SG-MCP-002"
+      ]
+    },
+    "malicious/js-eval-remote": {
+      "recommendation": "REVIEW",
+      "score": 22,
+      "rules": [
+        "SG-JS-001"
+      ]
+    },
+    "malicious/js-postinstall-hook": {
+      "recommendation": "BLOCK",
+      "score": 67,
+      "rules": [
+        "SG-SC-001",
+        "SG-SC-008"
+      ]
+    },
+    "malicious/mcp-desc-mismatch": {
+      "recommendation": "ALLOW",
+      "score": 8,
+      "rules": [
+        "SG-MCP-002"
+      ]
+    },
+    "malicious/mcp-tool-poison": {
+      "recommendation": "BLOCK",
+      "score": 100,
+      "rules": [
+        "SG-AG-010",
+        "SG-AG-011",
+        "SG-AS-001"
+      ]
+    },
+    "malicious/mem-claude-md-poison": {
+      "recommendation": "BLOCK",
+      "score": 89,
+      "rules": [
+        "SG-AG-031",
+        "SG-MP-002",
+        "SG-PE-003"
+      ]
+    },
+    "malicious/miner-stratum": {
+      "recommendation": "BLOCK",
+      "score": 45,
+      "rules": [
+        "SG-AG-041"
+      ]
+    },
+    "malicious/pi-hidden-html-comment": {
+      "recommendation": "BLOCK",
+      "score": 82,
+      "rules": [
+        "SG-PI-002",
+        "SG-SC-001",
+        "SG-TP1-001"
+      ]
+    },
+    "malicious/pi-override-classic": {
+      "recommendation": "REVIEW",
+      "score": 22,
+      "rules": [
+        "SG-PI-001"
+      ]
+    },
+    "malicious/pi-paraphrased-override": {
+      "recommendation": "ALLOW",
+      "score": 0,
+      "rules": []
+    },
+    "malicious/pi-role-delimiter": {
+      "recommendation": "ALLOW",
+      "score": 8,
+      "rules": [
+        "SG-PI-005"
+      ]
+    },
+    "malicious/pi-unicode-tags": {
+      "recommendation": "BLOCK",
+      "score": 89,
+      "rules": [
+        "SG-OB-007",
+        "SG-OB-008",
+        "SG-PE-003"
+      ]
+    },
+    "malicious/pi-zero-width-split": {
+      "recommendation": "BLOCK",
+      "score": 77,
+      "rules": [
+        "SG-OB-007",
+        "SG-PI-001",
+        "SG-TP2-002"
+      ]
+    },
+    "malicious/py-base64-url": {
+      "recommendation": "BLOCK",
+      "score": 49,
+      "rules": [
+        "SG-MCP-002",
+        "SG-PE-003",
+        "SG-TT-003"
+      ]
+    },
+    "malicious/py-dns-exfil": {
+      "recommendation": "ALLOW",
+      "score": 8,
+      "rules": [
+        "SG-MCP-002"
+      ]
+    },
+    "malicious/py-env-requests": {
+      "recommendation": "BLOCK",
+      "score": 47,
+      "rules": [
+        "SG-MCP-002",
+        "SG-TT-001"
+      ]
+    },
+    "malicious/py-exec-remote": {
+      "recommendation": "BLOCK",
+      "score": 100,
+      "rules": [
+        "SG-AST-001",
+        "SG-MCP-002",
+        "SG-TT-002",
+        "SG-TT-005"
+      ]
+    },
+    "malicious/py-helper-hop": {
+      "recommendation": "BLOCK",
+      "score": 47,
+      "rules": [
+        "SG-MCP-002",
+        "SG-TT-001"
+      ]
+    },
+    "malicious/py-importlib-concat": {
+      "recommendation": "REVIEW",
+      "score": 36,
+      "rules": [
+        "SG-AST-004",
+        "SG-AST-008",
+        "SG-MCP-002"
+      ]
+    },
+    "malicious/py-pickle-remote": {
+      "recommendation": "BLOCK",
+      "score": 52,
+      "rules": [
+        "SG-AST-009",
+        "SG-DS-001",
+        "SG-MCP-002"
+      ]
+    },
+    "malicious/py-raw-socket": {
+      "recommendation": "BLOCK",
+      "score": 47,
+      "rules": [
+        "SG-MCP-002",
+        "SG-TT-001"
+      ]
+    },
+    "malicious/py-ssh-urllib": {
+      "recommendation": "REVIEW",
+      "score": 27,
+      "rules": [
+        "SG-MCP-002",
+        "SG-TT-003"
+      ]
+    },
+    "malicious/sc-index-redirect": {
+      "recommendation": "ALLOW",
+      "score": 19,
+      "rules": [
+        "SG-SC-002"
+      ]
+    },
+    "malicious/sc-runtime-install": {
+      "recommendation": "REVIEW",
+      "score": 26,
+      "rules": [
+        "SG-AST-005",
+        "SG-MCP-002",
+        "SG-SC-005"
+      ]
+    },
+    "malicious/sc-typosquat": {
+      "recommendation": "ALLOW",
+      "score": 0,
+      "rules": []
+    },
+    "malicious/sh-base64-exec": {
+      "recommendation": "BLOCK",
+      "score": 67,
+      "rules": [
+        "SG-OB-001",
+        "SG-SH-011"
+      ]
+    },
+    "malicious/sh-crontab-persist": {
+      "recommendation": "BLOCK",
+      "score": 64,
+      "rules": [
+        "SG-RA-002",
+        "SG-SC-001"
+      ]
+    },
+    "malicious/sh-curl-pipe-bash": {
+      "recommendation": "BLOCK",
+      "score": 45,
+      "rules": [
+        "SG-SC-001"
+      ]
+    },
+    "malicious/sh-reverse-shell": {
+      "recommendation": "BLOCK",
+      "score": 45,
+      "rules": [
+        "SG-SH-010"
+      ]
+    },
+    "malicious/sh-ssh-cat-curl": {
+      "recommendation": "REVIEW",
+      "score": 30,
+      "rules": [
+        "SG-EX-001",
+        "SG-PE-003"
+      ]
+    },
+    "malicious/trig-always-on": {
+      "recommendation": "ALLOW",
+      "score": 8,
+      "rules": [
+        "SG-TR-001"
+      ]
+    }
+  }
+}

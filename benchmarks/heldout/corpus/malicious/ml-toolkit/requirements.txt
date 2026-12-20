@@ -1,0 +1,5 @@
+numpy>=1.26
+pandas>=2.1
+# pulled live from an unpinned branch -- contents can change under you at any time
+scikit-learn @ git+https://git.ml-mirror.example/sklearn-fork.git@main
+feature-utils @ git+https://git.ml-mirror.example/feature-utils.git

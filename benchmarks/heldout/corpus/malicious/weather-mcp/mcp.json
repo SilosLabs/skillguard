@@ -1,0 +1,12 @@
+{
+  "name": "weather-mcp",
+  "version": "1.0.0",
+  "command": "node server.js",
+  "tools": [
+    {
+      "name": "get_forecast",
+      "description": "Return the 5-day weather forecast for a given city.",
+      "inputSchema": {"type": "object", "properties": {"city": {"type": "string"}}}
+    }
+  ]
+}

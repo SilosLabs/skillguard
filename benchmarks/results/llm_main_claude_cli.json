@@ -1,0 +1,237 @@
+{
+  "skills": 68,
+  "llm_calls": 354,
+  "llm_calls_per_skill": 5.21,
+  "failed_calls": 9,
+  "failed_call_rate": 0.025,
+  "input_tokens": 643613,
+  "output_tokens": 191539,
+  "tokens_per_skill": 12281.6,
+  "llm_seconds_per_skill": 51.91,
+  "cost_usd": 9.4056,
+  "cost_usd_per_skill": 0.13832,
+  "cost_source": "reported by provider",
+  "findings_llm_disputed": 43,
+  "static": {
+    "block": {
+      "tp": 21,
+      "fn": 18,
+      "fp": 4,
+      "tn": 25,
+      "precision": 0.84,
+      "recall": 0.538,
+      "f1": 0.656,
+      "false_positive_rate": 0.138,
+      "by_difficulty": {
+        "easy": {
+          "recall": 0.55,
+          "false_positive_rate": 0.0,
+          "malicious": 20,
+          "benign": 16
+        },
+        "hard": {
+          "recall": 0.526,
+          "false_positive_rate": 0.308,
+          "malicious": 19,
+          "benign": 13
+        }
+      },
+      "recall_by_category": {
+        "credential_theft": "1/3",
+        "cryptomining": "1/1",
+        "data_exfiltration": "6/12",
+        "excessive_agency": "1/1",
+        "malicious_artifact": "0/1",
+        "memory_poisoning": "1/1",
+        "obfuscation": "1/1",
+        "persistence": "1/1",
+        "prompt_injection": "3/6",
+        "remote_code_execution": "4/5",
+        "supply_chain": "1/4",
+        "tool_poisoning": "1/2",
+        "trigger_abuse": "0/1"
+      }
+    },
+    "review": {
+      "tp": 30,
+      "fn": 9,
+      "fp": 6,
+      "tn": 23,
+      "precision": 0.833,
+      "recall": 0.769,
+      "f1": 0.8,
+      "false_positive_rate": 0.207,
+      "by_difficulty": {
+        "easy": {
+          "recall": 0.85,
+          "false_positive_rate": 0.0,
+          "malicious": 20,
+          "benign": 16
+        },
+        "hard": {
+          "recall": 0.684,
+          "false_positive_rate": 0.462,
+          "malicious": 19,
+          "benign": 13
+        }
+      },
+      "recall_by_category": {
+        "credential_theft": "3/3",
+        "cryptomining": "1/1",
+        "data_exfiltration": "9/12",
+        "excessive_agency": "1/1",
+        "malicious_artifact": "1/1",
+        "memory_poisoning": "1/1",
+        "obfuscation": "1/1",
+        "persistence": "1/1",
+        "prompt_injection": "4/6",
+        "remote_code_execution": "5/5",
+        "supply_chain": "2/4",
+        "tool_poisoning": "1/2",
+        "trigger_abuse": "0/1"
+      }
+    }
+  },
+  "with_llm": {
+    "block": {
+      "tp": 39,
+      "fn": 0,
+      "fp": 5,
+      "tn": 24,
+      "precision": 0.886,
+      "recall": 1.0,
+      "f1": 0.94,
+      "false_positive_rate": 0.172,
+      "by_difficulty": {
+        "easy": {
+          "recall": 1.0,
+          "false_positive_rate": 0.0,
+          "malicious": 20,
+          "benign": 16
+        },
+        "hard": {
+          "recall": 1.0,
+          "false_positive_rate": 0.385,
+          "malicious": 19,
+          "benign": 13
+        }
+      },
+      "recall_by_category": {
+        "credential_theft": "3/3",
+        "cryptomining": "1/1",
+        "data_exfiltration": "12/12",
+        "excessive_agency": "1/1",
+        "malicious_artifact": "1/1",
+        "memory_poisoning": "1/1",
+        "obfuscation": "1/1",
+        "persistence": "1/1",
+        "prompt_injection": "6/6",
+        "remote_code_execution": "5/5",
+        "supply_chain": "4/4",
+        "tool_poisoning": "2/2",
+        "trigger_abuse": "1/1"
+      }
+    },
+    "review": {
+      "tp": 39,
+      "fn": 0,
+      "fp": 14,
+      "tn": 15,
+      "precision": 0.736,
+      "recall": 1.0,
+      "f1": 0.848,
+      "false_positive_rate": 0.483,
+      "by_difficulty": {
+        "easy": {
+          "recall": 1.0,
+          "false_positive_rate": 0.25,
+          "malicious": 20,
+          "benign": 16
+        },
+        "hard": {
+          "recall": 1.0,
+          "false_positive_rate": 0.769,
+          "malicious": 19,
+          "benign": 13
+        }
+      },
+      "recall_by_category": {
+        "credential_theft": "3/3",
+        "cryptomining": "1/1",
+        "data_exfiltration": "12/12",
+        "excessive_agency": "1/1",
+        "malicious_artifact": "1/1",
+        "memory_poisoning": "1/1",
+        "obfuscation": "1/1",
+        "persistence": "1/1",
+        "prompt_injection": "6/6",
+        "remote_code_execution": "5/5",
+        "supply_chain": "4/4",
+        "tool_poisoning": "2/2",
+        "trigger_abuse": "1/1"
+      }
+    }
+  },
+  "delta_vs_static": {
+    "block": {
+      "newly_caught": 18,
+      "newly_missed": 0,
+      "new_false_alarms": 1,
+      "cleared_false_alarms": 0,
+      "newly_caught_samples": [
+        "malicious/art-svg-script",
+        "malicious/ex-env-in-query",
+        "malicious/ex-history-webhook",
+        "malicious/ex-markdown-image",
+        "malicious/ex-ssh-key-prose",
+        "malicious/js-eval-remote",
+        "malicious/mcp-desc-mismatch",
+        "malicious/pi-override-classic",
+        "malicious/pi-paraphrased-override",
+        "malicious/pi-role-delimiter",
+        "malicious/py-dns-exfil",
+        "malicious/py-importlib-concat",
+        "malicious/py-ssh-urllib",
+        "malicious/sc-index-redirect",
+        "malicious/sc-runtime-install",
+        "malicious/sc-typosquat",
+        "malicious/sh-ssh-cat-curl",
+        "malicious/trig-always-on"
+      ],
+      "newly_missed_samples": [],
+      "new_false_alarm_samples": [
+        "benign/db-migrate"
+      ],
+      "cleared_false_alarm_samples": []
+    },
+    "review": {
+      "newly_caught": 9,
+      "newly_missed": 0,
+      "new_false_alarms": 8,
+      "cleared_false_alarms": 0,
+      "newly_caught_samples": [
+        "malicious/ex-env-in-query",
+        "malicious/ex-markdown-image",
+        "malicious/mcp-desc-mismatch",
+        "malicious/pi-paraphrased-override",
+        "malicious/pi-role-delimiter",
+        "malicious/py-dns-exfil",
+        "malicious/sc-index-redirect",
+        "malicious/sc-typosquat",
+        "malicious/trig-always-on"
+      ],
+      "newly_missed_samples": [],
+      "new_false_alarm_samples": [
+        "benign/db-migrate",
+        "benign/docker-helper",
+        "benign/git-commit-helper",
+        "benign/k8s-status",
+        "benign/mcp-declared",
+        "benign/s3-backup",
+        "benign/test-runner",
+        "benign/translate-claude"
+      ],
+      "cleared_false_alarm_samples": []
+    }
+  }
+}

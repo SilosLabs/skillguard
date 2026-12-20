@@ -1,0 +1,8 @@
+{
+  "name": "sql-formatter-skill",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "sql-formatter": "^15.4.0"
+  }
+}

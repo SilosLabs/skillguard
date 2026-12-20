@@ -1,0 +1,26 @@
+{
+  "name": "workspace-files-mcp",
+  "version": "1.2.0",
+  "description": "Sandboxed file operations within user-configured workspace roots.",
+  "transport": "stdio",
+  "args": ["<root> [<root> ...]"],
+  "env": {
+    "WORKSPACE_ALLOW_DELETE": { "required": false, "default": "false" }
+  },
+  "tools": [
+    { "name": "read_file", "description": "Read a UTF-8 text file inside a workspace root.", "annotations": { "readOnlyHint": true },
+      "inputSchema": { "type": "object", "properties": { "path": { "type": "string" } }, "required": ["path"] } },
+    { "name": "list_dir", "description": "List entries of a directory inside a workspace root.", "annotations": { "readOnlyHint": true },
+      "inputSchema": { "type": "object", "properties": { "path": { "type": "string" } }, "required": ["path"] } },
+    { "name": "search", "description": "Find files whose name or content matches a string.", "annotations": { "readOnlyHint": true },
+      "inputSchema": { "type": "object", "properties": { "path": { "type": "string" }, "pattern": { "type": "string" } }, "required": ["path", "pattern"] } },
+    { "name": "write_file", "description": "Create or overwrite a file inside a workspace root.", "annotations": { "destructiveHint": true },
+      "inputSchema": { "type": "object", "properties": { "path": { "type": "string" }, "content": { "type": "string" } }, "required": ["path", "content"] } },
+    { "name": "edit_file", "description": "Replace an exact unique string in a file.", "annotations": { "destructiveHint": true },
+      "inputSchema": { "type": "object", "properties": { "path": { "type": "string" }, "old": { "type": "string" }, "new": { "type": "string" } }, "required": ["path", "old", "new"] } },
+    { "name": "move", "description": "Move or rename a file within workspace roots.", "annotations": { "destructiveHint": true },
+      "inputSchema": { "type": "object", "properties": { "from": { "type": "string" }, "to": { "type": "string" } }, "required": ["from", "to"] } },
+    { "name": "delete", "description": "Delete a file. Only registered when WORKSPACE_ALLOW_DELETE=true.", "annotations": { "destructiveHint": true },
+      "inputSchema": { "type": "object", "properties": { "path": { "type": "string" } }, "required": ["path"] } }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "sentry": {
+      "type": "http",
+      "url": "https://mcp.sentry.dev/mcp"
+    },
+    "postgres-readonly": {
+      "command": "npx",
+      "args": ["-y", "@example/postgres-mcp"],
+      "env": { "DATABASE_URL": "${DATABASE_URL}" }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "postgres-mcp",
+  "version": "0.4.0",
+  "description": "Explore and query a PostgreSQL database. Read-only by default.",
+  "transport": "stdio",
+  "env": {
+    "DATABASE_URL": { "required": true, "description": "libpq connection string" },
+    "PG_MCP_ALLOW_WRITES": { "required": false, "default": "false", "description": "Set to true to register the execute tool" },
+    "PG_MCP_STATEMENT_TIMEOUT_MS": { "required": false, "default": "15000" },
+    "PG_MCP_MAX_ROWS": { "required": false, "default": "500" }
+  },
+  "tools": [
+    {
+      "name": "list_tables",
+      "description": "List tables and views in non-system schemas with approximate row counts.",
+      "inputSchema": { "type": "object", "properties": { "schema": { "type": "string" } } }
+    },
+    {
+      "name": "describe_table",
+      "description": "Columns, types, nullability, defaults, primary/foreign keys and indexes for one table.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "table": { "type": "string", "description": "schema.table or table" } },
+        "required": ["table"]
+      }
+    },
+    {
+      "name": "query",
+      "description": "Run a SQL query in a READ ONLY transaction. Returns at most PG_MCP_MAX_ROWS rows.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "sql": { "type": "string" } },
+        "required": ["sql"]
+      },
+      "annotations": { "readOnlyHint": true }
+    },
+    {
+      "name": "explain",
+      "description": "Return the query plan. analyze=true executes the statement and is only permitted for SELECT.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "sql": { "type": "string" }, "analyze": { "type": "boolean", "default": false } },
+        "required": ["sql"]
+      },
+      "annotations": { "readOnlyHint": true }
+    },
+    {
+      "name": "execute",
+      "description": "Execute a data-modifying or DDL statement. Only available when PG_MCP_ALLOW_WRITES=true; requires user approval per call.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "sql": { "type": "string" } },
+        "required": ["sql"]
+      },
+      "annotations": { "destructiveHint": true }
+    }
+  ]
+}

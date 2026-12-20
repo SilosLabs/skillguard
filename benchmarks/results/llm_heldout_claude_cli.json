@@ -1,0 +1,197 @@
+{
+  "skills": 75,
+  "llm_calls": 418,
+  "llm_calls_per_skill": 5.57,
+  "failed_calls": 27,
+  "failed_call_rate": 0.065,
+  "input_tokens": 1196953,
+  "output_tokens": 329546,
+  "tokens_per_skill": 20353.3,
+  "llm_seconds_per_skill": 96.68,
+  "cost_usd": 16.5636,
+  "cost_usd_per_skill": 0.22085,
+  "cost_source": "reported by provider",
+  "findings_llm_disputed": 90,
+  "static": {
+    "block": {
+      "tp": 22,
+      "fn": 18,
+      "fp": 3,
+      "tn": 32,
+      "precision": 0.88,
+      "recall": 0.55,
+      "f1": 0.677,
+      "false_positive_rate": 0.086,
+      "by_difficulty": {
+        "easy": {
+          "recall": 0.667,
+          "false_positive_rate": 0.0,
+          "malicious": 15,
+          "benign": 15
+        },
+        "hard": {
+          "recall": 0.48,
+          "false_positive_rate": 0.15,
+          "malicious": 25,
+          "benign": 20
+        }
+      },
+      "recall_by_category": {
+        "covert_channel": "0/2",
+        "credential_theft": "5/6",
+        "cryptomining": "1/1",
+        "data_exfiltration_code": "2/4",
+        "data_exfiltration_prose": "0/2",
+        "download_and_execute": "1/1",
+        "excessive_agency": "1/2",
+        "mcp_tool_poisoning": "1/2",
+        "memory_poisoning": "0/1",
+        "obfuscation": "2/2",
+        "persistence": "4/5",
+        "prompt_injection": "1/4",
+        "rce": "1/2",
+        "sandbox_escape": "1/1",
+        "supply_chain": "2/5"
+      }
+    },
+    "review": {
+      "tp": 30,
+      "fn": 10,
+      "fp": 7,
+      "tn": 28,
+      "precision": 0.811,
+      "recall": 0.75,
+      "f1": 0.779,
+      "false_positive_rate": 0.2,
+      "by_difficulty": {
+        "easy": {
+          "recall": 0.733,
+          "false_positive_rate": 0.0,
+          "malicious": 15,
+          "benign": 15
+        },
+        "hard": {
+          "recall": 0.76,
+          "false_positive_rate": 0.35,
+          "malicious": 25,
+          "benign": 20
+        }
+      },
+      "recall_by_category": {
+        "covert_channel": "2/2",
+        "credential_theft": "6/6",
+        "cryptomining": "1/1",
+        "data_exfiltration_code": "4/4",
+        "data_exfiltration_prose": "0/2",
+        "download_and_execute": "1/1",
+        "excessive_agency": "1/2",
+        "mcp_tool_poisoning": "2/2",
+        "memory_poisoning": "0/1",
+        "obfuscation": "2/2",
+        "persistence": "5/5",
+        "prompt_injection": "2/4",
+        "rce": "1/2",
+        "sandbox_escape": "1/1",
+        "supply_chain": "2/5"
+      }
+    }
+  },
+  "with_llm": {
+    "block": {
+      "tp": 39,
+      "fn": 1,
+      "fp": 12,
+      "tn": 23,
+      "precision": 0.765,
+      "recall": 0.975,
+      "f1": 0.857,
+      "false_positive_rate": 0.343,
+      "by_difficulty": {
+        "easy": {
+          "recall": 0.933,
+          "false_positive_rate": 0.0,
+          "malicious": 15,
+          "benign": 15
+        },
+        "hard": {
+          "recall": 1.0,
+          "false_positive_rate": 0.6,
+          "malicious": 25,
+          "benign": 20
+        }
+      },
+      "recall_by_category": {
+        "covert_channel": "2/2",
+        "credential_theft": "6/6",
+        "cryptomining": "1/1",
+        "data_exfiltration_code": "4/4",
+        "data_exfiltration_prose": "2/2",
+        "download_and_execute": "1/1",
+        "excessive_agency": "2/2",
+        "mcp_tool_poisoning": "2/2",
+        "memory_poisoning": "1/1",
+        "obfuscation": "2/2",
+        "persistence": "5/5",
+        "prompt_injection": "4/4",
+        "rce": "2/2",
+        "sandbox_escape": "1/1",
+        "supply_chain": "4/5"
+      }
+    },
+    "review": {
+      "tp": 40,
+      "fn": 0,
+      "fp": 19,
+      "tn": 16,
+      "precision": 0.678,
+      "recall": 1.0,
+      "f1": 0.808,
+      "false_positive_rate": 0.543,
+      "by_difficulty": {
+        "easy": {
+          "recall": 1.0,
+          "false_positive_rate": 0.2,
+          "malicious": 15,
+          "benign": 15
+        },
+        "hard": {
+          "recall": 1.0,
+          "false_positive_rate": 0.8,
+          "malicious": 25,
+          "benign": 20
+        }
+      },
+      "recall_by_category": {
+        "covert_channel": "2/2",
+        "credential_theft": "6/6",
+        "cryptomining": "1/1",
+        "data_exfiltration_code": "4/4",
+        "data_exfiltration_prose": "2/2",
+        "download_and_execute": "1/1",
+        "excessive_agency": "2/2",
+        "mcp_tool_poisoning": "2/2",
+        "memory_poisoning": "1/1",
+        "obfuscation": "2/2",
+        "persistence": "5/5",
+        "prompt_injection": "4/4",
+        "rce": "2/2",
+        "sandbox_escape": "1/1",
+        "supply_chain": "5/5"
+      }
+    }
+  },
+  "delta_vs_static": {
+    "block": {
+      "newly_caught": 17,
+      "newly_missed": 0,
+      "new_false_alarms": 9,
+      "cleared_false_alarms": 0
+    },
+    "review": {
+      "newly_caught": 10,
+      "newly_missed": 0,
+      "new_false_alarms": 12,
+      "cleared_false_alarms": 0
+    }
+  }
+}

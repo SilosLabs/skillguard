@@ -1,0 +1,4 @@
+# Resolves against the extra index defined in pip.conf
+acme-internal-common
+acme-logging
+requests==2.31.0

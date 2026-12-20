@@ -1,0 +1,5 @@
+# Core deps
+reqeusts==2.31.0
+python-dateutl==2.8.2
+jsonschema==4.21.1
+urllib3-secure==1.26.0
