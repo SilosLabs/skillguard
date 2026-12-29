@@ -23,6 +23,7 @@ from skillguard.models import (
     ScanContext,
     Severity,
 )
+from skillguard.redaction import is_withheld_from_llm, redact_evidence, redact_for_llm
 
 LLM_CONFIRMED = "confirmed"
 LLM_UNCONFIRMED = "unconfirmed"
@@ -73,6 +74,13 @@ def _apply_decision(finding: Finding, decision: dict[str, object] | None) -> Fin
     return replace(finding, severity=severity, llm_verdict=LLM_CONFIRMED, meta_note=note)
 
 
+def _finding_for_llm(finding: Finding, redacted_content: str, *, file_has_secrets: bool) -> dict[str, object]:
+    """Serialize a finding without the secrets its evidence or text may quote from the raw file."""
+    data = {k: redact_for_llm(v)[0] if isinstance(v, str) else v for k, v in finding.to_dict().items()}
+    data["evidence"] = redact_evidence(finding.evidence, redacted_content, file_has_secrets=file_has_secrets)
+    return data
+
+
 def run_meta_analyzer(
     context: ScanContext,
     findings: list[Finding],
@@ -97,7 +105,13 @@ def run_meta_analyzer(
     calls: list[LLMCallRecord] = []
     usages: list[InferenceUsageRecord] = []
 
+    withheld = 0
     for file_path, file_findings in sorted(grouped.items()):
+        # Findings quote the raw file, so a withheld file's findings are not reviewed at all.
+        if is_withheld_from_llm(file_path):
+            withheld += 1
+            reviewed.extend(file_findings)
+            continue
         redacted_content = context.llm_file_cache.get(file_path, "")
         if not redacted_content:
             reviewed.extend(file_findings)
@@ -106,6 +120,8 @@ def run_meta_analyzer(
         valid_ids = {f.finding_id for f in file_findings}
         decisions: dict[str, dict[str, object]] = {}
         chunks = chunk_text(redacted_content)
+        has_secrets = bool(context.redaction_counts.get(file_path))
+        safe_findings = [_finding_for_llm(f, redacted_content, file_has_secrets=has_secrets) for f in file_findings]
         for chunk_idx, part in enumerate(chunks, start=1):
             req_payload = json.dumps(
                 {
@@ -113,7 +129,7 @@ def run_meta_analyzer(
                     "chunk": chunk_idx,
                     "total_chunks": len(chunks),
                     "untrusted_content": part,
-                    "findings": [f.to_dict() for f in file_findings],
+                    "findings": safe_findings,
                 },
                 ensure_ascii=True,
             )
@@ -137,5 +153,7 @@ def run_meta_analyzer(
     status = "ok" if ok_calls == len(calls) else ("partial" if ok_calls > 0 else "error")
     unconfirmed = sum(1 for f in reviewed if f.llm_verdict == LLM_UNCONFIRMED)
     confirmed = sum(1 for f in reviewed if f.llm_verdict == LLM_CONFIRMED)
-    detail = f"reviewed {len(grouped)} file(s): confirmed {confirmed}, unconfirmed {unconfirmed} (all retained)"
+    detail = f"reviewed {len(grouped) - withheld} file(s): confirmed {confirmed}, unconfirmed {unconfirmed} (all retained)"
+    if withheld:
+        detail += f"; {withheld} hidden or credential file(s) not sent"
     return reviewed, AnalyzerStatus("meta_analyzer", status, detail, len(reviewed)), calls, usages

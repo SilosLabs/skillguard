@@ -11,8 +11,8 @@ from typing import Any
 
 from skillguard.frontmatter import extract_frontmatter, parse_json_mapping, parse_yaml_mapping
 from skillguard.models import FileItem, LedgerEntry, LimitExceededError, ScanContext
-from skillguard.redaction import redact_for_llm
-from skillguard.remote import clone_git_repo, download_url, is_git_url, is_url
+from skillguard.redaction import is_hidden_path, redact_for_llm
+from skillguard.remote import clone_git_repo, clone_repo_link, download_url, is_git_url, is_url, parse_repo_link
 
 MAX_FILES = 5_000
 MAX_FILE_BYTES = 1 * 1024 * 1024        # 1 MiB per file
@@ -136,8 +136,6 @@ def _register_metadata(
 def _make_item(rel_path: str, abs_path: Path | None, data: bytes) -> FileItem:
     is_bin = _looks_binary(data)
     text = None if is_bin else _decode_text(data)
-    parts = PurePosixPath(rel_path).parts
-    local_only = any(part.startswith(".") and part not in {".", ".."} for part in parts[:-1])
     return FileItem(
         rel_path=rel_path,
         abs_path=abs_path,
@@ -145,7 +143,7 @@ def _make_item(rel_path: str, abs_path: Path | None, data: bytes) -> FileItem:
         text=text,
         is_binary=is_bin,
         size_bytes=len(data),
-        local_only=local_only,
+        local_only=is_hidden_path(rel_path),
     )
 
 
@@ -415,7 +413,11 @@ def load_target(
     if is_url(raw_target):
         if excludes:
             raise ValueError("--exclude is only supported for local directory scans.")
-        if is_git_url(raw_target):
+        repo_link = parse_repo_link(raw_target)
+        if repo_link is not None:
+            local_path, temp_dir = clone_repo_link(repo_link)
+            origin = {"kind": "git", "url": raw_target}
+        elif is_git_url(raw_target):
             local_path, temp_dir = clone_git_repo(raw_target)
             origin = {"kind": "git", "url": raw_target}
         else:

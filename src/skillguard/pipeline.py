@@ -26,7 +26,7 @@ from skillguard.models import (
     Severity,
 )
 from skillguard.providers import LLMClient, create_llm_client
-from skillguard.scoring import compute_risk_score, count_by_severity, deduplicate_findings
+from skillguard.scoring import BLOCK_SCORE, compute_risk_score, count_by_severity, deduplicate_findings
 from skillguard.snapshot import build_manifest_snapshot
 from skillguard.suppression import Baseline, load_baseline, partition_findings
 from skillguard.transitive import TransitiveConfig, extract_referenced_targets
@@ -414,7 +414,7 @@ def scan_collection(
     if any_bytecode:
         notes.append("shipped_python_bytecode")
 
-    recommendation = "BLOCK" if max_score >= 45 or worst_severity is Severity.CRITICAL else ("REVIEW" if max_score >= 20 or any_partial else "ALLOW")
+    recommendation = "BLOCK" if max_score >= BLOCK_SCORE or worst_severity is Severity.CRITICAL else ("REVIEW" if max_score >= 20 or any_partial else "ALLOW")
     return ScanReport(
         target=str(root),
         scanner_version=__version__,

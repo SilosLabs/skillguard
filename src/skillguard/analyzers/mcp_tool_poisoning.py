@@ -17,6 +17,7 @@ from skillguard.models import (
     ScanContext,
     Severity,
 )
+from skillguard.redaction import is_withheld_from_llm, redact_value
 
 ANALYZER_NAME = "mcp_tool_poisoning"
 
@@ -228,8 +229,16 @@ class MCPToolPoisoningAnalyzer:
         llm_detail = ""
         if context.use_llm and context.llm_client is not None and (context.manifests or context.frontmatter):
             descriptions = {
-                "manifests": {k: v.get("tools") or v.get("description", "") for k, v in context.manifests.items()},
-                "frontmatter": {k: v.get("description", "") for k, v in context.frontmatter.items()},
+                "manifests": {
+                    k: redact_value(v.get("tools") or v.get("description", ""))
+                    for k, v in context.manifests.items()
+                    if not is_withheld_from_llm(k)
+                },
+                "frontmatter": {
+                    k: redact_value(v.get("description", ""))
+                    for k, v in context.frontmatter.items()
+                    if not is_withheld_from_llm(k)
+                },
             }
             code_excerpts = {
                 item.rel_path: context.llm_file_cache.get(item.rel_path, "")[:4000]
