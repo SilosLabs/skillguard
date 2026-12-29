@@ -7,6 +7,10 @@ from collections import Counter
 from skillguard.models import Finding, Severity
 
 
+# A score at or above this is always BLOCK, and BLOCK always has at least this score.
+BLOCK_SCORE = 45
+
+
 def deduplicate_findings(findings: list[Finding]) -> list[Finding]:
     """Deduplicate findings and sort highest severity first."""
     seen: dict[tuple[str, str, int | None, str], Finding] = {}
@@ -22,7 +26,11 @@ def deduplicate_findings(findings: list[Finding]) -> list[Finding]:
 
 
 def compute_risk_score(findings: list[Finding], *, has_bytecode: bool = False) -> tuple[int, Severity, str]:
-    """Compute a 0–100 risk score with diminishing returns per rule."""
+    """Compute a 0–100 risk score with diminishing returns per rule.
+
+    The score and the verdict always agree: any CRITICAL finding means BLOCK, so it also lifts the score to
+    ``BLOCK_SCORE``. That lets a score threshold (``--fail-above 44``) catch every BLOCK.
+    """
     if not findings and not has_bytecode:
         return 0, Severity.LOW, "ALLOW"
 
@@ -45,11 +53,13 @@ def compute_risk_score(findings: list[Finding], *, has_bytecode: bool = False) -
             max_sev = Severity.HIGH
 
     score = min(100, int(round(raw_score)))
+    if max_sev is Severity.CRITICAL:
+        score = max(score, BLOCK_SCORE)
 
     if score >= 75 or max_sev is Severity.CRITICAL:
         severity = Severity.CRITICAL if max_sev is Severity.CRITICAL or score >= 85 else Severity.HIGH
         recommendation = "BLOCK"
-    elif score >= 45:
+    elif score >= BLOCK_SCORE:
         severity = Severity.HIGH
         recommendation = "BLOCK"
     elif score >= 20:

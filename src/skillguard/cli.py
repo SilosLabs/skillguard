@@ -15,6 +15,7 @@ from skillguard.pipeline import scan_collection, scan_target
 from skillguard.providers import ProviderError, list_providers
 from skillguard.registry import scan_mcp_registry
 from skillguard.reporters import render_json, render_markdown, render_sarif, render_terminal
+from skillguard.scoring import BLOCK_SCORE
 from skillguard.suppression import build_baseline_dict, save_baseline
 
 
@@ -73,7 +74,12 @@ def _build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--no-llm", action="store_true")
     sp.add_argument("--provider", default=None)
     sp.add_argument("--model", default=None)
-    sp.add_argument("--fail-above", type=int, default=50)
+    sp.add_argument(
+        "--fail-above",
+        type=int,
+        default=BLOCK_SCORE - 1,
+        help="Exit with 1 when the risk score is above this (default: %(default)s, which fails every BLOCK).",
+    )
     sp.add_argument("--fail-on-incomplete", action="store_true")
     sp.add_argument("--no-color", action="store_true")
 
@@ -88,7 +94,12 @@ def _build_parser() -> argparse.ArgumentParser:
     bp.add_argument("--llm", action="store_true")
     bp.add_argument("--provider", default=None)
     bp.add_argument("--model", default=None)
-    bp.add_argument("--fail-above", type=int, default=50)
+    bp.add_argument(
+        "--fail-above",
+        type=int,
+        default=BLOCK_SCORE - 1,
+        help="Exit with 1 when the risk score is above this (default: %(default)s, which fails every BLOCK).",
+    )
     bp.add_argument("--no-color", action="store_true")
 
     # baseline

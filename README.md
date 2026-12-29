@@ -71,6 +71,7 @@ Scan a skill folder, a single file, a `.zip`, a Git repository or an HTTPS URL:
 ```bash
 skillguard scan ./my-skill
 skillguard scan https://github.com/org/some-skill
+skillguard scan https://github.com/org/skills/tree/main/pdf   # one folder of a repository
 ```
 
 Try it on the bundled samples. They are inert (they only point at `.invalid` and documentation-only
@@ -122,7 +123,7 @@ says so instead of passing silently.
 | Exit code | Meaning |
 |---|---|
 | `0` | passed |
-| `1` | score above `--fail-above` (default 50), or the scan was partial and `--fail-on-incomplete` was set |
+| `1` | score above `--fail-above` (default 44, which fails every `BLOCK`), or the scan was partial and `--fail-on-incomplete` was set |
 | `2` | input or configuration error |
 
 ## What it detects
@@ -202,14 +203,15 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "git+https://github.com/SilosLabs/skillguard.git"
-      - run: skillguard scan ./skills --recursive --fail-above 44 -f sarif -o skillguard.sarif
+      - run: skillguard scan ./skills --recursive -f sarif -o skillguard.sarif
       - uses: github/codeql-action/upload-sarif@v3
         if: always()
         with:
           sarif_file: skillguard.sarif
 ```
 
-`--fail-above 44` fails the job on anything that would be a `BLOCK`. Use `--baseline` to fail only on
+The job fails on every `BLOCK`, because a `BLOCK` always scores 45 or more and `--fail-above` defaults to 44. Pass
+`--fail-above 100` to report without failing. Use `--baseline` to fail only on
 new findings.
 
 ## LLM mode (optional)
@@ -217,7 +219,7 @@ new findings.
 Static analysis runs by default. `--llm` adds three semantic analyzers, an LLM check that tool
 descriptions match what the code does, and a triage pass that marks each finding `confirmed` or
 `unconfirmed`. Unconfirmed findings are still reported and still count toward the score. Secrets found in
-the skill are redacted before anything is sent to the model.
+the skill are redacted before anything is sent to the model, and credential files and hidden folders are not sent at all.
 
 ```bash
 ANTHROPIC_API_KEY=... skillguard scan ./my-skill --llm --provider anthropic
